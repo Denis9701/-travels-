@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Подорожі</title>
+<meta name="claude:search" content="Багатосторінковий вебсайт «Подорожі» з головною сторінкою, популярними напрямками та формою контактів. Навчальний шкільний проєкт з HTML і CSS.">
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:0 0 50px;font-family:Arial,sans-serif;color:#333;background:#f4f4f4}
+.head{display:flex;justify-content:space-between;align-items:center;background:#333;color:#fff;padding:20px 0;padding-top:calc(20px + env(safe-area-inset-top,0px))}
+.logo{width:50px;margin-left:20px}
+.menu-links{margin:0;padding:0;list-style:none}
+.menu-item{display:inline;margin:0 15px}
+.menu-item-link{color:#fff;text-decoration:none;font-weight:bold}
+.menu-item-link:hover,.menu-item-link.active{color:#ff6f61}
+.page{display:none}
+.hero{display:flex;align-items:center;justify-content:center;text-align:center;background:linear-gradient(180deg,#f9a65a,#c8587a 55%,#3d4f7a);height:100vh;color:#fff}
+.hero-info{background:rgba(0,0,0,.5);padding:40px;border-radius:10px;width:720px;max-width:90%}
+.hero-title{font-family:'Lora',serif;font-weight:700;font-size:64px;margin:0;color:#fff}
+.hero-text{font-size:24px;margin:20px 0}
+.intro,.destinations,.contact{display:flex;flex-direction:column;align-items:center;padding:50px 20px}
+.intro-title,.destinations-title,.contact-title{font-size:40px;color:#333;margin:20px 0 0;text-align:center}
+.card{display:flex;margin:20px 0;padding:20px;width:900px;max-width:100%;background:#fff;border-radius:10px;box-shadow:0 2px 4px rgba(0,0,0,.5)}
+.card-img{width:150px;height:150px;border-radius:10px;margin-right:20px;object-fit:cover}
+.card-content{text-align:left}
+.card-title{margin-top:0;color:#0073e6}
+.card-list{margin:0;padding:0;list-style:none}
+.card-list-item{margin:10px 0;font-size:20px}
+.destinations-container{display:flex;justify-content:space-between;flex-wrap:wrap;width:100%;max-width:1200px}
+.destination{margin:15px;padding:20px;background:#fff;border-radius:10px;width:30%;box-shadow:0 2px 4px rgba(0,0,0,.1)}
+.destination:hover{box-shadow:0 2px 4px rgba(0,0,0,.5)}
+.destination-img{width:100%;border-radius:10px}
+.form{background:#fff;padding:30px;border-radius:10px;box-shadow:0 2px 4px rgba(0,0,0,.1);max-width:600px;width:100%;margin-top:20px}
+.form-label{display:block;font-weight:bold;margin:10px 0 5px}
+.form-input,.form-textarea{width:100%;margin-bottom:10px;padding:10px;border:1px solid #ccc;border-radius:5px;font-size:16px;font-family:inherit}
+.form-button{padding:10px 20px;border:none;border-radius:5px;background:#ff6f61;color:#fff;font-size:16px;cursor:pointer}
+.form-button:hover{background:#e55a50}
+.thanks{display:none;color:#2e7d32;font-weight:bold;margin-top:10px}
+.footer{padding:10px 0;background:#333;color:#fff;text-align:center;position:fixed;bottom:0;width:100%}
+.footer-info{margin:0}
+@media(max-width:800px){.card{flex-direction:column}.card-img{margin:0 0 15px;width:100%}.destination{width:100%}.hero-title{font-size:36px}.head{flex-direction:column;gap:10px}}
+</style>
+</head>
+<body>
+<header class="head">
+  <img class="logo" alt="логотип" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%232a8fd6' stroke='white' stroke-width='4'/%3E%3Cpath d='M12 50h76M50 6c-22 24-22 64 0 88M50 6c22 24 22 64 0 88' fill='none' stroke='white' stroke-width='3'/%3E%3C/svg%3E">
+  <nav class="menu"><ul class="menu-links">
+    <li class="menu-item"><a href="#home" class="menu-item-link" data-p="home">Головна</a></li>
+    <li class="menu-item"><a href="#destinations" class="menu-item-link" data-p="destinations">Напрямки</a></li>
+    <li class="menu-item"><a href="#contact" class="menu-item-link" data-p="contact">Контакти</a></li>
+  </ul></nav>
+</header>
+
+<main>
+<div class="page" id="home">
+  <section class="hero"><div class="hero-info">
+    <h1 class="hero-title">Ласкаво просимо до світу подорожей!</h1>
+    <p class="hero-text">Відкрийте для себе нові місця та враження!</p>
+  </div></section>
+  <section class="intro">
+    <h2 class="intro-title">Чому слід обрати нас?</h2>
+    <div class="card"><img class="card-img" alt="Найкращі напрямки" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%2340b6d8'/%3E%3Ctext x='50' y='68' font-size='55' text-anchor='middle'%3E%F0%9F%8F%9D%EF%B8%8F%3C/text%3E%3C/svg%3E">
+      <div class="card-content"><h3 class="card-title">Найкращі напрямки для вашої подорожі:</h3>
+      <ul class="card-list"><li class="card-list-item">Екзотичні острови</li><li class="card-list-item">Історичні міста</li><li class="card-list-item">Культурні центри</li></ul></div></div>
+    <div class="card"><img class="card-img" alt="Індивідуальні тури" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23ff9a8b'/%3E%3Ctext x='50' y='68' font-size='55' text-anchor='middle'%3E%F0%9F%A7%B3%3C/text%3E%3C/svg%3E">
+      <div class="card-content"><h3 class="card-title">Індивідуальні тури під ваші потреби:</h3>
+      <ul class="card-list"><li class="card-list-item">Сімейні тури</li><li class="card-list-item">Романтичні подорожі</li><li class="card-list-item">Екстремальні пригоди</li></ul></div></div>
+    <div class="card"><img class="card-img" alt="Відмінний сервіс" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%238fbc8f'/%3E%3Ctext x='50' y='68' font-size='55' text-anchor='middle'%3E%E2%AD%90%3C/text%3E%3C/svg%3E">
+      <div class="card-content"><h3 class="card-title">Відмінний сервіс:</h3>
+      <ul class="card-list"><li class="card-list-item">24/7 підтримка клієнтів</li><li class="card-list-item">Зручне бронювання</li><li class="card-list-item">Гарантована якість послуг</li></ul></div></div>
+  </section>
+</div>
+
+<div class="page" id="destinations">
+  <section class="destinations">
+    <h2 class="destinations-title">Популярні напрямки</h2>
+    <div class="destinations-container">
+      <div class="destination"><img class="destination-img" alt="Напрямок 1" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 200'%3E%3Crect width='300' height='200' fill='%2387b8e8'/%3E%3Ctext x='150' y='140' font-size='110' text-anchor='middle'%3E%F0%9F%97%BC%3C/text%3E%3C/svg%3E">
+        <h3 class="destination-title">Париж, Франція</h3><p class="destination-text">Романтичні прогулянки та історичні пам’ятки.</p></div>
+      <div class="destination"><img class="destination-img" alt="Напрямок 2" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 200'%3E%3Crect width='300' height='200' fill='%23f2b66d'/%3E%3Ctext x='150' y='140' font-size='110' text-anchor='middle'%3E%F0%9F%97%BD%3C/text%3E%3C/svg%3E">
+        <h3 class="destination-title">Нью-Йорк, США</h3><p class="destination-text">Місто, що ніколи не спить.</p></div>
+      <div class="destination"><img class="destination-img" alt="Напрямок 3" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 200'%3E%3Crect width='300' height='200' fill='%23f4a3b8'/%3E%3Ctext x='150' y='140' font-size='110' text-anchor='middle'%3E%E2%9B%A9%EF%B8%8F%3C/text%3E%3C/svg%3E">
+        <h3 class="destination-title">Токіо, Японія</h3><p class="destination-text">Сучасна культура й традиційні цінності.</p></div>
+    </div>
+  </section>
+</div>
+
+<div class="page" id="contact">
+  <section class="contact">
+    <h2 class="contact-title">Контакти</h2>
+    <form class="form" id="f">
+      <label class="form-label" for="name">Ім’я:</label>
+      <input class="form-input" type="text" id="name" required>
+      <label class="form-label" for="email">Електронна пошта:</label>
+      <input class="form-input" type="email" id="email" required>
+      <label class="form-label" for="message">Повідомлення:</label>
+      <textarea class="form-textarea" id="message" rows="5" required></textarea>
+      <button class="form-button" type="submit">Відправити</button>
+      <p class="thanks" id="ok">Дякуємо! Повідомлення відправлено.</p>
+    </form>
+  </section>
+</div>
+</main>
+
+<footer class="footer"><p class="footer-info">&copy; 2024 Подорожі. Автор: Іванов І.М. Всі права захищено.</p></footer>
+
+<script>
+function show(){
+  var h=(location.hash||'#home').slice(1);
+  if(!document.getElementById(h)||h==='f')h='home';
+  document.querySelectorAll('.page').forEach(function(p){p.style.display=p.id===h?'block':'none'});
+  document.querySelectorAll('.menu-item-link').forEach(function(a){a.classList.toggle('active',a.dataset.p===h)});
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',show);show();
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();document.getElementById('ok').style.display='block';e.target.reset();});
+</script>
+</body>
+</html>
